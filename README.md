@@ -1,2 +1,1 @@
-# poryroku
-mod
+# Pory roku
