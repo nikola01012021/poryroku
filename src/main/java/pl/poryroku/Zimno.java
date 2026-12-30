@@ -29,24 +29,29 @@ public class Zimno {
 			for (ServerPlayer gracz : server.getPlayerList().getPlayers()) {
 				ServerLevel swiat = (ServerLevel) gracz.level();
 				if (!zima || swiat.dimension() != Level.OVERWORLD || !gracz.isAlive()
-						|| gracz.isCreative() || gracz.isSpectator()) {
+						|| gracz.isCreative() || gracz.isSpectator()
+						|| PoryRoku.pustynia(swiat, gracz.blockPosition())) {
 					MROZ.remove(gracz.getUUID());
 					continue;
 				}
-				int mroz = MROZ.getOrDefault(gracz.getUUID(), 0);
-				// przy ogniu ogrzewamy się 5 razy szybciej niż marzniemy
-				mroz = cieplo(swiat, gracz.blockPosition()) ? Math.max(0, mroz - 5) : Math.min(70, mroz + 1);
-				MROZ.put(gracz.getUUID(), mroz);
+				// w śnieżycy marzniemy dwa razy szybciej
+				int kroki = Sniezyca.naDworze(swiat, gracz.blockPosition()) ? 2 : 1;
+				for (int k = 0; k < kroki; k++) {
+					int mroz = MROZ.getOrDefault(gracz.getUUID(), 0);
+					// przy ogniu ogrzewamy się 5 razy szybciej niż marzniemy
+					mroz = cieplo(swiat, gracz.blockPosition()) ? Math.max(0, mroz - 5) : Math.min(70, mroz + 1);
+					MROZ.put(gracz.getUUID(), mroz);
 
-				if (mroz == 30) {
-					gracz.sendSystemMessage(Component.literal("Robi ci się zimno. Ogrzej się!"));
-				}
-				if (mroz >= 60 && mroz % 4 == 0) {
-					gracz.hurtServer(swiat, swiat.damageSources().freeze(), 1.0F);
-				}
-				// licznik stoi na 70, więc dalsze obrażenia liczymy osobno
-				if (mroz == 70) {
-					MROZ.put(gracz.getUUID(), 62);
+					if (mroz == 30) {
+						gracz.sendSystemMessage(Component.literal("Robi ci się zimno. Ogrzej się!"));
+					}
+					if (mroz >= 60 && mroz % 4 == 0) {
+						gracz.hurtServer(swiat, swiat.damageSources().freeze(), 1.0F);
+					}
+					// licznik stoi na 70, więc dalsze obrażenia liczymy osobno
+					if (mroz == 70) {
+						MROZ.put(gracz.getUUID(), 62);
+					}
 				}
 			}
 		});

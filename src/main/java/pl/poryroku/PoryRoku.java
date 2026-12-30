@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
@@ -29,6 +32,7 @@ public class PoryRoku implements ModInitializer {
 		Zimno.rejestruj();
 		Pozary.rejestruj();
 		Zwierzeta.rejestruj();
+		Sniezyca.rejestruj();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			przesuniecie = START;
@@ -69,6 +73,10 @@ public class PoryRoku implements ModInitializer {
 
 	private static long dzienGry(MinecraftServer server) {
 		return server.overworld().getOverworldClockTime() / 24000L;
+	}
+
+	public static boolean pustynia(ServerLevel swiat, BlockPos pos) {
+		return swiat.getBiome(pos).is(Biomes.DESERT);
 	}
 
 	public static boolean zima(MinecraftServer server) {

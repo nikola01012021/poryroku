@@ -48,7 +48,7 @@ public class Zwierzeta {
 				}
 			}
 			for (Animal z : zwierzeta) {
-				if (wPomieszczeniu(swiat, z.blockPosition())) {
+				if (PoryRoku.pustynia(swiat, z.blockPosition()) || wPomieszczeniu(swiat, z.blockPosition())) {
 					MROZ.remove(z.getUUID());
 					continue;
 				}

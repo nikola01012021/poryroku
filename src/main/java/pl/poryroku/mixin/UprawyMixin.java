@@ -17,7 +17,8 @@ import pl.poryroku.PoryRoku;
 public class UprawyMixin {
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
 	private void zimaBezWzrostu(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-		if (level.dimension() != Level.OVERWORLD || !PoryRoku.zima(level.getServer())) return;
+		if (level.dimension() != Level.OVERWORLD || !PoryRoku.zima(level.getServer())
+				|| PoryRoku.pustynia(level, pos)) return;
 		// szklarnia: szklany blok do 10 kratek nad uprawą
 		for (int y = 1; y <= 10; y++) {
 			if (level.getBlockState(pos.above(y)).getBlock() instanceof TransparentBlock) return;
