@@ -70,6 +70,10 @@ public class PoryRoku implements ModInitializer {
 		return server.overworld().getOverworldClockTime() / 24000L;
 	}
 
+	public static boolean zima(MinecraftServer server) {
+		return dzienRoku(server) / DNI == 3;
+	}
+
 	static int dzienRoku(MinecraftServer server) {
 		return (int) Math.floorMod(dzienGry(server) + przesuniecie, (long) ROK);
 	}

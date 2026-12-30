@@ -7,6 +7,7 @@
 	"license": "CC0-1.0",
 	"environment": "*",
 	"entrypoints": { "main": ["pl.poryroku.PoryRoku"] },
+	"mixins": ["poryroku.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.1.2",
