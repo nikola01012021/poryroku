@@ -33,6 +33,7 @@ public class PoryRoku implements ModInitializer {
 		Pozary.rejestruj();
 		Zwierzeta.rejestruj();
 		Sniezyca.rejestruj();
+		Kaluze.rejestruj();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			przesuniecie = START;
