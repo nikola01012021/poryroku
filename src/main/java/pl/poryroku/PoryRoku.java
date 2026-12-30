@@ -26,6 +26,9 @@ public class PoryRoku implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Zimno.rejestruj();
+		Pozary.rejestruj();
+
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			przesuniecie = START;
 			ostatniaPora = -1;
@@ -67,7 +70,7 @@ public class PoryRoku implements ModInitializer {
 		return server.overworld().getOverworldClockTime() / 24000L;
 	}
 
-	private static int dzienRoku(MinecraftServer server) {
+	static int dzienRoku(MinecraftServer server) {
 		return (int) Math.floorMod(dzienGry(server) + przesuniecie, (long) ROK);
 	}
 
